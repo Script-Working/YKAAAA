@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LIGAW??</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffeef2;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .gift-box, .question-box, .final-box {
+      background: white;
+      border-radius: 30px;
+      padding: 60px 50px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      display: none;
+      animation: fadeIn 1s forwards;
+      max-width: 95%;
+      z-index: 2;
+    }
+
+    .heart {
+      font-size: 60px;
+      color: #ff4d6d;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 25px 50px;
+      font-size: 28px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 40px;
+      cursor: pointer;
+      margin: 20px;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #e84157;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .bear-gif {
+      width: 200px;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    #noBtn {
+      position: absolute;
+    }
+
+    .heart-float {
+      position: fixed;
+      font-size: 40px;
+      color: #ff4d6d;
+      animation: floatUp 3s ease-out forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-250px) scale(2); opacity: 0; }
+    }
+
+    h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 24px;
+    }
+
+    #openBtn {
+      font-size: 30px;
+      padding: 30px 60px;
+      border-radius: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="openGift()" id="openBtn">🎁 Open Me</button>
+
+  <div class="question-box" id="questionBox">
+    <img src="https://tenor.com/view/dudu-flower-gif-511329709015824525.gif" class="bear-gif">
+    <h2>hello my ykaa hehe, i don’t know if you’ll be surprised or shocked by what i’m about to say hahaha. i just get attached and fall easily, and in just our two days of talking, i already feel something different with you. there’s this warm feeling every time we chat, like i’m really excited to get to know you more. you’re so easy to talk to, so soft, so comforting… and honestly, you make everything feel lighter. so i hope it’s okay… i want to take this chance to be your suitor. i want to know you deeper, make you smile more, and show you that you’re someone worth choosing every day.</h2>
+    <button onclick="yesClicked()">Yes 💗</button>
+    <button id="noBtn" onclick="noClicked()">No? 😝😝😝</button>
+  </div>
+
+  <div class="final-box" id="finalBox">
+    <img src="https://tenor.com/view/excited-milk-and-mocha-cute-bear-white-bear-love-bear-gif-15248522.gif" class="bear-gif">
+    <h2>you just made me the happiest person right now 😭 I won’t waste this chance I’ll show you that saying yes to me was the best decision you made. let’s make this something beautiful together 😝😙</h2>
+    <p>LOVEYAAAAA YKAAA!! >,< </p>
+  </div>
+
+  <script>
+    function openGift() {
+      document.getElementById("openBtn").style.display = "none";
+      document.getElementById("questionBox").style.display = "block";
+    }
+
+    function yesClicked() {
+      document.getElementById("questionBox").style.display = "none";
+      document.getElementById("finalBox").style.display = "block";
+      startHeartAnimation();
+    }
+
+    function noClicked() {
+      const noBtn = document.getElementById("noBtn");
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    function startHeartAnimation() {
+      const interval = setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-float");
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 3000);
+      }, 150);
+
+      setTimeout(() => clearInterval(interval), 5000);
+    }
+  </script>
+
+</body>
+</html>
